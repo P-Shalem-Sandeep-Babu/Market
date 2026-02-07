@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MarketAI Suite</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    padding: 20px;
+}
+section {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+}
+h1 {
+    text-align: center;
+}
+button {
+    padding: 12px;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+}
+button:hover {
+    background: #4338ca;
+}
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+.result {
+    background: #eef2ff;
+    padding: 15px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🤖 MarketAI Suite</h1>
+
+<!-- MARKETING CAMPAIGN -->
+<section>
+<h2>🎯 Marketing Campaign</h2>
+
+<input id="product" placeholder="Product">
+<textarea id="audience" placeholder="Audience"></textarea>
+<input id="platform" placeholder="Platform">
+
+<button onclick="generateCampaign()">Generate Campaign</button>
+<div id="campaignResult" class="result"></div>
+</section>
+
+<!-- SALES PITCH -->
+<section>
+<h2>💬 Sales Pitch</h2>
+
+<input id="pitchProduct" placeholder="Product">
+<input id="customerType" placeholder="Customer Type">
+<textarea id="painPoint" placeholder="Pain Point"></textarea>
+
+<button onclick="generatePitch()">Generate Sales Pitch</button>
+<div id="pitchResult" class="result"></div>
+</section>
+
+<!-- LEAD SCORING -->
+<section>
+<h2>🔥 Lead Scoring</h2>
+
+<input id="leadName" placeholder="Lead Name">
+<input id="leadBudget" placeholder="Budget">
+<textarea id="leadNeed" placeholder="Business Need"></textarea>
+
+<select id="leadUrgency">
+    <option>Low</option>
+    <option>Medium</option>
+    <option>High</option>
+</select>
+
+<input id="leadAuthority" placeholder="Authority">
+
+<button onclick="scoreLead()">Score Lead</button>
+<div id="leadResult" class="result"></div>
+</section>
+
+<script>
+async function generateCampaign() {
+    const res = await fetch("/generate-campaign", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product: product.value,
+            audience: audience.value,
+            platform: platform.value
+        })
+    });
+
+    const data = await res.json();
+    campaignResult.innerText = data.response || "⚠️ No response received.";
+}
+
+async function generatePitch() {
+    const res = await fetch("/generate-pitch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product: pitchProduct.value,
+            customer_type: customerType.value,
+            pain_point: painPoint.value
+        })
+    });
+
+    const data = await res.json();
+    pitchResult.innerText = data.response || "⚠️ No response received.";
+}
+
+async function scoreLead() {
+    const res = await fetch("/lead-score", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            name: leadName.value,
+            budget: leadBudget.value,
+            need: leadNeed.value,
+            urgency: leadUrgency.value,
+            authority: leadAuthority.value
+        })
+    });
+
+    const data = await res.json();
+    leadResult.innerText =
+        "Score: " + data.score +
+        "\nCategory: " + data.category +
+        "\nProbability: " + data.probability +
+        "\nReason: " + data.reasoning;
+}
+</script>
+
+</body>
+</html>
